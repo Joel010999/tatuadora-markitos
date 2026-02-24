@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Caro Frattini</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#ee8c2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        display: ["Be Vietnam Pro", "sans-serif"],
+                        serif: ["Playfair Display", "serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px",
+                    },
+                    keyframes: {
+                        'fade-in-up': {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                         'fade-in-slow': {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    },
+                    animation: {
+                        'fade-in-up': 'fade-in-up 1.2s ease-out forwards',
+                         'fade-in-slow': 'fade-in-slow 2s ease-out forwards',
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+    .parallax-wrapper {
+        perspective: 1px;
+        height: 100vh;
+        overflow-x: hidden;
+        overflow-y: auto;
+    }
+    .parallax-group {
+        position: relative;
+        height: 100vh;
+        transform-style: preserve-3d;
+    }
+    .parallax-layer-back {
+        transform: translateZ(-1px) scale(2);
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: -1;
+    }
+    .parallax-layer-base {
+        transform: translateZ(0);
+        position: relative;
+        z-index: 10;
+        height: 100%;
+        pointer-events: none;}.parallax-layer-base > * {
+        pointer-events: auto;
+    }.grid-pattern {
+        background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 50px 50px;
+    }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light text-slate-900 font-display antialiased selection:bg-primary/30 overflow-hidden">
+<div class="parallax-wrapper">
+<div class="relative flex min-h-screen w-full flex-col">
+<header class="fixed top-0 z-50 flex w-full items-center justify-between px-6 py-6 transition-all duration-300 bg-gradient-to-b from-black/50 to-transparent">
+<div class="text-xl font-bold font-serif tracking-widest text-white/90">
+                CF
+            </div>
+<button class="flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-white/10 transition-colors backdrop-blur-sm border border-white/10">
+<span class="material-symbols-outlined text-[28px]">menu</span>
+</button>
+</header>
+<main class="flex-1">
+<div class="parallax-group">
+<div class="parallax-layer-back bg-stone-900">
+<div class="absolute inset-0 bg-gradient-to-r from-stone-900/80 via-stone-900/40 to-transparent z-10"></div>
+<div class="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-stone-900 z-10"></div>
+<div class="absolute inset-0 grid-pattern z-[5]"></div>
+<img alt="Close up of artist tattooing intricate design" class="h-full w-full object-cover opacity-70" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0wRM0276ryuXl3GItaO0e2WHmw4cnd0izCMZL5wZXJnhwwH8y5LSQEMhyx1TXF27dw-Y_AMrATFU76RN925V-LmMQ8pH3X3VlOi0-JngMmOJhGyuz4tYWjtUILc6PRAQHUNVaIz0egn5n3Qv4Iu6SlGzODs3UaGlFmlrLfUuG4I7XwqIxAtWf3QreMWaP3zR6rxIeoP5t2yo59r8yltxtSowFVuqeitU90bj0TN1k17shdPQ44lYfD2S7CLHWMWXMFcvZ-KG4UrY"/>
+</div>
+<div class="parallax-layer-base flex flex-col justify-end pb-24 sm:justify-center sm:pb-0 px-6 sm:px-12 md:px-20">
+<div class="flex flex-col items-start max-w-4xl w-full relative z-20">
+<div class="w-12 h-1 bg-primary mb-8 animate-fade-in-slow origin-left"></div>
+<div class="flex flex-col gap-2 animate-fade-in-up" style="animation-delay: 0.2s;">
+<span class="text-xs font-bold tracking-[0.3em] text-primary/90 uppercase pl-1">Portfolio de Artista</span>
+<h1 class="font-serif text-6xl font-medium leading-[0.9] tracking-tight text-white sm:text-8xl md:text-9xl drop-shadow-2xl">
+<span class="block -ml-1">CARO</span>
+<span class="block ml-8 sm:ml-20 text-transparent bg-clip-text bg-gradient-to-r from-white via-white to-white/60">FRATTINI</span>
+</h1>
+</div>
+<p class="mt-8 max-w-md text-sm font-light tracking-wide leading-relaxed text-stone-200 sm:text-base md:text-lg pl-1 border-l-2 border-white/10 pl-6 animate-fade-in-up" style="animation-delay: 0.5s;">
+                            TRABAJOS PERSONALIZADOS CON IDENTIDAD Y DETALLE
+                        </p>
+<div class="mt-10 flex w-full flex-col gap-5 sm:w-auto sm:flex-row animate-fade-in-up" style="animation-delay: 0.8s;">
+<button class="group relative inline-flex h-14 w-full items-center justify-center overflow-hidden border border-white bg-transparent px-8 text-xs font-bold tracking-[0.15em] text-white transition-all hover:bg-white hover:text-stone-900 sm:w-auto min-w-[180px]">
+<span class="absolute inset-0 border-2 border-transparent transition-all duration-300 group-hover:border-stone-900/10"></span>
+<span class="relative">VER TRABAJOS</span>
+</button>
+<button class="group relative inline-flex h-14 w-full items-center justify-center overflow-hidden bg-primary px-8 text-xs font-bold tracking-[0.15em] text-white shadow-xl shadow-black/20 transition-all hover:bg-primary/90 sm:w-auto min-w-[180px]">
+<span class="absolute inset-0 border-2 border-white/0 transition-all duration-300 group-hover:border-white/20 group-hover:inset-[2px]"></span>
+<span class="relative">SOLICITAR TURNO</span>
+</button>
+</div>
+</div>
+<div class="absolute bottom-8 right-6 sm:right-12 z-20 text-white/30 animate-pulse hidden sm:block">
+<div class="flex flex-col items-center gap-2">
+<span class="text-[10px] uppercase tracking-widest rotate-90 origin-bottom translate-y-8 translate-x-3">Scroll</span>
+<div class="h-16 w-px bg-gradient-to-b from-transparent via-white/50 to-transparent"></div>
+</div>
+</div>
+</div>
+</div>
+<section class="relative z-30 bg-background-light px-6 py-20 md:px-10 shadow-[0_-20px_40px_rgba(0,0,0,0.1)]">
+<div class="mx-auto max-w-5xl">
+<div class="mb-14 flex flex-col items-center text-center gap-4">
+<span class="text-xs font-bold uppercase tracking-[0.2em] text-primary">Sobre Mí</span>
+<h3 class="font-serif text-3xl italic text-slate-900 md:text-5xl">
+                            Arte que cuenta tu historia
+                        </h3>
+<p class="mt-4 max-w-2xl text-base leading-loose text-slate-600 font-light">
+                            Mi enfoque combina técnica precisa con una visión artística única. Cada diseño es una pieza colaborativa creada para reflejar tu identidad personal.
+                        </p>
+</div>
+<div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+<div class="group flex flex-col items-center text-center gap-5 rounded-sm bg-white p-8 shadow-[0_2px_20px_-10px_rgba(0,0,0,0.1)] transition-all hover:-translate-y-1 hover:shadow-lg border-t-2 border-transparent hover:border-primary/20">
+<div class="flex h-14 w-14 items-center justify-center text-stone-800 transition-colors group-hover:text-primary">
+<span class="material-symbols-outlined text-[36px] font-light">brush</span>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="text-base font-bold uppercase tracking-wide text-slate-900">Trabajo personalizado</h4>
+<p class="text-sm leading-relaxed text-slate-500">
+                                    Cada proyecto se adapta meticulosamente a tus ideas y a la anatomía de tu cuerpo para un flujo natural.
+                                </p>
+</div>
+</div>
+<div class="group flex flex-col items-center text-center gap-5 rounded-sm bg-white p-8 shadow-[0_2px_20px_-10px_rgba(0,0,0,0.1)] transition-all hover:-translate-y-1 hover:shadow-lg border-t-2 border-transparent hover:border-primary/20">
+<div class="flex h-14 w-14 items-center justify-center text-stone-800 transition-colors group-hover:text-primary">
+<span class="material-symbols-outlined text-[36px] font-light">auto_awesome</span>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="text-base font-bold uppercase tracking-wide text-slate-900">Diseño exclusivo</h4>
+<p class="text-sm leading-relaxed text-slate-500">
+                                    Arte original creado desde cero. Nunca repito diseños, garantizando que tu pieza sea única en el mundo.
+                                </p>
+</div>
+</div>
+<div class="group flex flex-col items-center text-center gap-5 rounded-sm bg-white p-8 shadow-[0_2px_20px_-10px_rgba(0,0,0,0.1)] transition-all hover:-translate-y-1 hover:shadow-lg sm:col-span-2 lg:col-span-1 border-t-2 border-transparent hover:border-primary/20">
+<div class="flex h-14 w-14 items-center justify-center text-stone-800 transition-colors group-hover:text-primary">
+<span class="material-symbols-outlined text-[36px] font-light">person_check</span>
+</div>
+<div class="flex flex-col gap-3">
+<h4 class="text-base font-bold uppercase tracking-wide text-slate-900">Atención individual</h4>
+<p class="text-sm leading-relaxed text-slate-500">
+                                    Sesiones privadas con dedicación total, asegurando un ambiente cómodo, seguro y profesional.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-stone-900 text-stone-400 px-6 py-16 relative z-30">
+<div class="mx-auto flex max-w-5xl flex-col items-center gap-10 text-center">
+<div class="font-serif text-2xl text-white tracking-widest">CF</div>
+<div class="flex gap-8">
+<a class="group text-stone-400 transition-all hover:text-white transform hover:scale-110" href="#">
+<span class="material-symbols-outlined text-[24px]">chat_bubble</span>
+</a>
+<a class="group text-stone-400 transition-all hover:text-white transform hover:scale-110" href="#">
+<span class="material-symbols-outlined text-[24px]">photo_camera</span>
+</a>
+<a class="group text-stone-400 transition-all hover:text-white transform hover:scale-110" href="#">
+<span class="material-symbols-outlined text-[24px]">mail</span>
+</a>
+</div>
+<nav class="flex flex-wrap justify-center gap-x-8 gap-y-4 text-xs font-medium uppercase tracking-wider text-stone-500">
+<a class="hover:text-white transition-colors hover:underline underline-offset-4" href="#">Politica de Privacidad</a>
+<a class="hover:text-white transition-colors hover:underline underline-offset-4" href="#">Terminos de Servicio</a>
+<a class="hover:text-white transition-colors hover:underline underline-offset-4" href="#">Contacto</a>
+</nav>
+<p class="text-[10px] uppercase tracking-widest text-stone-600 mt-4">
+                    © 2023 Caro Frattini. All rights reserved.
+                </p>
+</div>
+</footer>
+</div>
+</div>
+
+</body></html>

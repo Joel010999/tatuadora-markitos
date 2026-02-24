@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Solicitar Turno - Caro Frattini</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "primary": "#ee8c2b",
+                "background-light": "#fdfbf9",
+                "background-dark": "#221910",
+              },
+              fontFamily: {
+                "display": ["Be Vietnam Pro", "sans-serif"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+              animation: {
+                'slide-in': 'slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                'fade-in': 'fadeIn 0.3s ease-out forwards',
+                'line-grow': 'lineGrow 0.3s ease-out forwards',
+                'spin': 'spin 1s linear infinite',
+              },
+              keyframes: {
+                slideIn: {
+                  '0%': { transform: 'translateX(20px)', opacity: '0' },
+                  '100%': { transform: 'translateX(0)', opacity: '1' },
+                },
+                fadeIn: {
+                  '0%': { opacity: '0' },
+                  '100%': { opacity: '1' },
+                },
+                lineGrow: {
+                  '0%': { width: '0%' },
+                  '100%': { width: '100%' },
+                }
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+            -webkit-tap-highlight-color: transparent;
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .step-content {
+            display: none;
+        }
+        .step-content.active {
+            display: block;
+            animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }.input-group {
+            position: relative;
+        }
+        .input-underlined {
+            border: none;
+            border-bottom: 1px solid #e5e7eb;
+            border-radius: 0;
+            background: transparent;
+            padding-left: 0;
+            padding-right: 0;
+            transition: all 0.3s ease;
+        }
+        .dark .input-underlined {
+            border-bottom-color: #524438;
+        }
+        .input-underlined:focus {
+            box-shadow: none;
+            border-bottom-color: transparent;
+            outline: none;
+        }
+        .input-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            width: 0;
+            background-color: #ee8c2b;
+            transition: width 0.3s ease;
+        }
+        .input-underlined:focus + .input-line {
+            width: 100%;
+        }.loading-spinner {
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top: 3px solid white;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+        .btn-loading .loading-spinner {
+            display: block;
+        }
+        .btn-loading .btn-text {
+            display: none;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }.progress-step {
+            transition: all 0.3s ease;
+        }
+        .progress-step.active {
+            background-color: #ee8c2b;
+            color: white;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased min-h-screen">
+<div class="relative flex h-full w-full max-w-md mx-auto flex-col overflow-x-hidden shadow-2xl bg-white dark:bg-[#2c241b] min-h-screen">
+<div class="flex items-center px-6 pt-6 pb-2 justify-between bg-white dark:bg-[#2c241b] z-10">
+<div class="text-[#181411] dark:text-gray-100 flex size-10 shrink-0 items-center justify-center rounded-full hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer" onclick="history.back()">
+<span class="material-symbols-outlined text-[24px]">arrow_back</span>
+</div>
+<div class="flex flex-col items-center">
+<span class="text-xs font-medium uppercase tracking-widest text-primary mb-0.5">Paso <span id="current-step-label">1</span> de 3</span>
+</div>
+<div class="size-10"></div> 
+</div>
+<div class="px-8 py-4">
+<div class="flex justify-between items-center relative">
+<div class="absolute top-1/2 left-0 w-full h-0.5 bg-gray-100 dark:bg-gray-800 -z-10 transform -translate-y-1/2"></div>
+<div class="progress-bar-fill absolute top-1/2 left-0 h-0.5 bg-primary -z-10 transform -translate-y-1/2 transition-all duration-500" id="progress-line" style="width: 0%"></div>
+<div class="progress-step active w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs font-bold z-10 border-4 border-white dark:border-[#2c241b]" data-step="1">1</div>
+<div class="progress-step w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 flex items-center justify-center text-xs font-bold z-10 border-4 border-white dark:border-[#2c241b]" data-step="2">2</div>
+<div class="progress-step w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 text-gray-500 dark:text-gray-400 flex items-center justify-center text-xs font-bold z-10 border-4 border-white dark:border-[#2c241b]" data-step="3">3</div>
+</div>
+</div>
+<div class="flex-1 px-8 pt-4 pb-32">
+<div class="step-content active" id="step-1">
+<h2 class="text-2xl font-bold text-[#181411] dark:text-gray-100 mb-2">Vamos a conocernos</h2>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-8 leading-relaxed">Contame quién sos para poder personalizar tu experiencia.</p>
+<div class="space-y-8">
+<label class="block input-group group">
+<span class="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1 block transition-colors group-focus-within:text-primary">Nombre completo</span>
+<input autofocus="" class="input-underlined w-full py-3 text-lg text-[#181411] dark:text-white dark:bg-transparent placeholder-gray-300 dark:placeholder-gray-600" placeholder="Ej: Caro Frattini" type="text"/>
+<span class="input-line"></span>
+</label>
+<label class="block input-group group">
+<span class="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1 block transition-colors group-focus-within:text-primary">Tu Email</span>
+<input class="input-underlined w-full py-3 text-lg text-[#181411] dark:text-white dark:bg-transparent placeholder-gray-300 dark:placeholder-gray-600" placeholder="tu@email.com" type="email"/>
+<span class="input-line"></span>
+</label>
+<div class="flex gap-6">
+<label class="block input-group group w-1/3">
+<span class="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1 block transition-colors group-focus-within:text-primary">Edad</span>
+<input class="input-underlined w-full py-3 text-lg text-[#181411] dark:text-white dark:bg-transparent placeholder-gray-300 dark:placeholder-gray-600" placeholder="25" type="number"/>
+<span class="input-line"></span>
+</label>
+<label class="block input-group group w-2/3">
+<span class="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1 block transition-colors group-focus-within:text-primary">WhatsApp</span>
+<input class="input-underlined w-full py-3 text-lg text-[#181411] dark:text-white dark:bg-transparent placeholder-gray-300 dark:placeholder-gray-600" placeholder="+54 9 11..." type="tel"/>
+<span class="input-line"></span>
+</label>
+</div>
+</div>
+</div>
+<div class="step-content" id="step-2">
+<h2 class="text-2xl font-bold text-[#181411] dark:text-gray-100 mb-2">Sobre tu idea</h2>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-8 leading-relaxed">Detalles técnicos para dar forma a lo que imaginás.</p>
+<div class="space-y-8">
+<label class="block input-group group">
+<span class="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1 block transition-colors group-focus-within:text-primary">¿Qué querés realizar?</span>
+<div class="relative">
+<select class="input-underlined w-full py-3 text-lg text-[#181411] dark:text-white dark:bg-transparent appearance-none cursor-pointer bg-none">
+<option class="text-gray-300" disabled="" selected="" value="">Seleccionar opción</option>
+<option class="dark:text-black" value="tattoo">Tatuaje Personalizado</option>
+<option class="dark:text-black" value="microblading">Microblading</option>
+<option class="dark:text-black" value="cosmetic">Tatuaje Cosmético</option>
+<option class="dark:text-black" value="coverup">Cover Up</option>
+</select>
+<span class="input-line"></span>
+<span class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">expand_more</span>
+</div>
+</label>
+<label class="block input-group group">
+<span class="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1 block transition-colors group-focus-within:text-primary">Zona del cuerpo</span>
+<input class="input-underlined w-full py-3 text-lg text-[#181411] dark:text-white dark:bg-transparent placeholder-gray-300 dark:placeholder-gray-600" placeholder="Ej: Antebrazo interno" type="text"/>
+<span class="input-line"></span>
+</label>
+<label class="block input-group group">
+<span class="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1 block transition-colors group-focus-within:text-primary">Tamaño aproximado (cm)</span>
+<input class="input-underlined w-full py-3 text-lg text-[#181411] dark:text-white dark:bg-transparent placeholder-gray-300 dark:placeholder-gray-600" placeholder="Ej: 15x5 cm" type="text"/>
+<span class="input-line"></span>
+</label>
+</div>
+</div>
+<div class="step-content" id="step-3">
+<h2 class="text-2xl font-bold text-[#181411] dark:text-gray-100 mb-2">El concepto</h2>
+<p class="text-gray-500 dark:text-gray-400 text-sm mb-8 leading-relaxed">Contame más detalles. Si tenés una referencia visual, ayuda mucho.</p>
+<div class="space-y-8">
+<label class="block input-group group">
+<span class="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-1 block transition-colors group-focus-within:text-primary">Descripción de la idea</span>
+<textarea class="input-underlined w-full py-3 text-lg text-[#181411] dark:text-white dark:bg-transparent placeholder-gray-300 dark:placeholder-gray-600 resize-none min-h-[100px]" placeholder="Contame qué tenés en mente, estilo, elementos que te gustaría incluir..."></textarea>
+<span class="input-line"></span>
+</label>
+<div class="flex flex-col w-full group pt-2">
+<span class="text-xs font-bold uppercase tracking-wider text-gray-400 dark:text-gray-500 mb-3 block">Referencia (Opcional)</span>
+<label class="flex flex-col items-center justify-center w-full h-32 border border-dashed border-gray-300 dark:border-[#524438] rounded-xl cursor-pointer bg-gray-50/50 dark:bg-[#322a22] hover:bg-gray-50 dark:hover:bg-[#3d332a] transition-all hover:border-primary/50 relative overflow-hidden group">
+<div class="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors"></div>
+<div class="flex flex-col items-center justify-center text-gray-400 group-hover:text-primary transition-colors relative z-10">
+<span class="material-symbols-outlined text-[32px] mb-2 opacity-60">add_photo_alternate</span>
+<p class="text-xs font-medium text-center px-4">Toca para subir imagen</p>
+</div>
+<input class="hidden" type="file"/>
+</label>
+</div>
+</div>
+</div>
+</div>
+<div class="fixed bottom-0 left-0 right-0 p-6 bg-white/95 dark:bg-[#2c241b]/95 backdrop-blur-xl border-t border-gray-100 dark:border-gray-800 z-50 max-w-md mx-auto flex gap-3">
+<button class="hidden items-center justify-center w-14 h-14 rounded-full bg-gray-100 dark:bg-gray-800 text-[#181411] dark:text-gray-200 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" id="prev-btn" onclick="changeStep(-1)">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<button class="flex-1 flex items-center justify-center rounded-xl h-14 px-6 bg-[#181411] dark:bg-primary text-white text-[15px] font-bold tracking-wide hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-gray-200 dark:shadow-none" id="next-btn" onclick="changeStep(1)">
+                CONTINUAR
+                <span class="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+</button>
+<button class="hidden flex-1 items-center justify-center rounded-xl h-14 px-6 bg-primary text-white text-[15px] font-bold tracking-wide hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-orange-500/20" id="submit-btn" onclick="submitForm(this)">
+<span class="btn-text">ENVIAR SOLICITUD</span>
+<div class="loading-spinner"></div>
+</button>
+</div>
+</div>
+<script>
+        let currentStep = 1;
+        const totalSteps = 3;
+        function updateUI() {
+            // Update Progress Steps
+            document.querySelectorAll('.progress-step').forEach(step => {
+                const stepNum = parseInt(step.dataset.step);
+                if (stepNum <= currentStep) {
+                    step.classList.add('active');
+                    step.classList.remove('bg-gray-200', 'dark:bg-gray-700', 'text-gray-500', 'dark:text-gray-400');
+                    step.classList.add('bg-primary', 'text-white');
+                } else {
+                    step.classList.remove('active', 'bg-primary', 'text-white');
+                    step.classList.add('bg-gray-200', 'dark:bg-gray-700', 'text-gray-500', 'dark:text-gray-400');
+                }
+            });
+            // Update Progress Line
+            const progressPercentage = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            document.getElementById('progress-line').style.width = `${progressPercentage}%`;
+            // Update Content Visibility
+            document.querySelectorAll('.step-content').forEach((content, index) => {
+                if (index + 1 === currentStep) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+            // Update Header Label
+            document.getElementById('current-step-label').innerText = currentStep;
+            // Update Buttons
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            if (currentStep === 1) {
+                prevBtn.classList.add('hidden');
+                prevBtn.classList.remove('flex');
+            } else {
+                prevBtn.classList.remove('hidden');
+                prevBtn.classList.add('flex');
+            }
+            if (currentStep === totalSteps) {
+                nextBtn.classList.add('hidden');
+                nextBtn.classList.remove('flex');
+                submitBtn.classList.remove('hidden');
+                submitBtn.classList.add('flex');
+            } else {
+                nextBtn.classList.remove('hidden');
+                nextBtn.classList.add('flex');
+                submitBtn.classList.add('hidden');
+                submitBtn.classList.remove('flex');
+            }
+        }
+        function changeStep(direction) {
+            const newStep = currentStep + direction;
+            if (newStep >= 1 && newStep <= totalSteps) {
+                currentStep = newStep;
+                updateUI();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+        function submitForm(btn) {
+            btn.classList.add('btn-loading');
+            // Simulate API call
+            setTimeout(() => {
+                btn.classList.remove('btn-loading');
+                alert('¡Solicitud enviada con éxito!');
+                // Reset or redirect here
+            }, 2000);
+        }
+        // Initialize
+        updateUI();
+    </script>
+
+</body></html>

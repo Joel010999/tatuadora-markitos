@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Caro Frattini</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&amp;family=Dancing+Script:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#ee8c2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                    },
+                    fontFamily: {
+                        display: ["Be Vietnam Pro", "sans-serif"],
+                        serif: ["Playfair Display", "serif"],
+                        signature: ["Dancing Script", "cursive"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        full: "9999px",
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'draw': 'draw 4s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        draw: {
+                            '0%': { strokeDasharray: '1000', strokeDashoffset: '1000' },
+                            '100%': { strokeDasharray: '1000', strokeDashoffset: '0' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+        .signature-path {
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: dash 3s ease-in-out forwards;
+        }
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light text-slate-900 font-display antialiased selection:bg-primary/30">
+<div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+<header class="absolute top-0 z-50 flex w-full items-center justify-between px-6 py-6 text-white">
+<div class="text-xl font-bold font-serif tracking-widest text-white/90">
+                CF
+            </div>
+<button class="flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-white/10 transition-colors">
+<span class="material-symbols-outlined text-[28px]">menu</span>
+</button>
+</header>
+<main class="flex-1">
+<section class="relative h-[90vh] min-h-[600px] w-full overflow-hidden bg-stone-900">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-stone-900/90 z-10"></div>
+<img alt="Close up of artist tattooing intricate design" class="h-full w-full object-cover opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0wRM0276ryuXl3GItaO0e2WHmw4cnd0izCMZL5wZXJnhwwH8y5LSQEMhyx1TXF27dw-Y_AMrATFU76RN925V-LmMQ8pH3X3VlOi0-JngMmOJhGyuz4tYWjtUILc6PRAQHUNVaIz0egn5n3Qv4Iu6SlGzODs3UaGlFmlrLfUuG4I7XwqIxAtWf3QreMWaP3zR6rxIeoP5t2yo59r8yltxtSowFVuqeitU90bj0TN1k17shdPQ44lYfD2S7CLHWMWXMFcvZ-KG4UrY"/>
+</div>
+<div class="relative z-20 flex h-full flex-col items-center justify-end px-6 pb-20 text-center sm:justify-center sm:pb-0">
+<div class="flex max-w-3xl flex-col items-center gap-6 animate-fade-in-up">
+<span class="text-xs font-bold tracking-[0.2em] text-primary uppercase mb-2">Portfolio de Artista</span>
+<h1 class="font-serif text-5xl font-medium leading-tight tracking-tight text-white sm:text-7xl md:text-8xl drop-shadow-lg">
+                            CARO<br/>FRATTINI
+                        </h1>
+<div class="h-px w-24 bg-primary/80 my-2"></div>
+<p class="max-w-md text-sm font-light tracking-wide leading-relaxed text-stone-200 sm:text-base md:text-lg uppercase">
+                            Trabajos personalizados con identidad y detalle
+                        </p>
+<div class="mt-8 flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
+<button class="inline-flex h-14 w-full items-center justify-center rounded-none border border-white bg-transparent px-8 text-xs font-bold tracking-[0.15em] text-white transition-all hover:bg-white hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-stone-900 sm:w-auto min-w-[200px]">
+                                VER TRABAJOS
+                            </button>
+<button class="inline-flex h-14 w-full items-center justify-center rounded-none bg-primary px-8 text-xs font-bold tracking-[0.15em] text-white shadow-xl shadow-black/20 transition-all hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-stone-900 sm:w-auto min-w-[200px]">
+                                SOLICITAR TURNO
+                            </button>
+</div>
+</div>
+</div>
+<div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 text-white/50 animate-bounce">
+<span class="material-symbols-outlined">keyboard_arrow_down</span>
+</div>
+</section>
+<section class="relative overflow-hidden bg-background-light py-24 md:py-32">
+<div class="mx-auto max-w-7xl px-6 md:px-10">
+<div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+<div class="relative lg:col-span-5 lg:col-start-1">
+<div class="relative z-10 overflow-hidden rounded-sm shadow-2xl h-[460px] w-full lg:h-[600px]">
+<img alt="Retrato de Caro Frattini trabajando" class="h-full w-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-700 ease-in-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJL7YqRJdr8tvNgHlk6uBsf7UQq1XY8QlEMO_9CJv5lRt9NxO840r_RPzDpXHOk4LWZM_ntKHSS3xLpszgJETn4Tb8HRWI4S1pdb4lTvbloYIIiu5hDLoLku1Ztvs6wJ0CufOw63cD8tlpNTpTi1rLpkW75sSbvnvLmIqEMdE0OWsaTZ6qk4chErJG_dMSb3RoLQdreP4-GsbQvDhdU6spaCcmy8wWLi9JvT-ZOoS4NKeQHGjN3cfJEW4a2bunDTI7LTcgUXfWCfk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-stone-900/40 to-transparent"></div>
+</div>
+<div class="absolute -bottom-6 -right-6 -z-0 h-48 w-48 border border-primary/30 lg:-bottom-10 lg:-left-10 lg:right-auto"></div>
+<div class="absolute -top-6 -left-6 z-0 h-full w-full bg-stone-100 lg:block hidden"></div>
+</div>
+<div class="relative z-20 flex flex-col justify-center lg:col-span-8 lg:col-start-5 lg:-ml-12 lg:mt-20">
+<div class="bg-white/90 p-8 shadow-xl backdrop-blur-sm lg:p-12 xl:p-16">
+<span class="mb-4 block text-xs font-bold uppercase tracking-[0.2em] text-primary">Sobre Mí</span>
+<h2 class="mb-6 font-serif text-4xl italic text-slate-900 md:text-5xl lg:text-6xl">
+                                    Arte que cuenta<br/> <span class="text-stone-400">tu historia</span>
+</h2>
+<p class="mb-8 text-base font-light leading-relaxed text-slate-600 md:text-lg">
+                                    Mi enfoque combina una técnica precisa con una visión artística única. No soy solo una tatuadora; soy una narradora visual. Cada diseño es una pieza colaborativa creada para reflejar tu identidad personal, transformando ideas abstractas en arte permanente.
+                                </p>
+<div class="mb-10 grid gap-6 sm:grid-cols-3">
+<div class="flex flex-col items-center gap-3 text-center sm:items-start sm:text-left animate-float" style="animation-delay: 0s;">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-stone-50 text-primary shadow-sm">
+<span class="material-symbols-outlined text-2xl">brush</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-wider text-slate-900">Personalizado</span>
+</div>
+<div class="flex flex-col items-center gap-3 text-center sm:items-start sm:text-left animate-float" style="animation-delay: 1.5s;">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-stone-50 text-primary shadow-sm">
+<span class="material-symbols-outlined text-2xl">auto_awesome</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-wider text-slate-900">Exclusivo</span>
+</div>
+<div class="flex flex-col items-center gap-3 text-center sm:items-start sm:text-left animate-float" style="animation-delay: 3s;">
+<div class="flex h-12 w-12 items-center justify-center rounded-full bg-stone-50 text-primary shadow-sm">
+<span class="material-symbols-outlined text-2xl">person_check</span>
+</div>
+<span class="text-xs font-bold uppercase tracking-wider text-slate-900">Privado</span>
+</div>
+</div>
+<div class="flex w-full items-end justify-end sm:justify-start pt-4 border-t border-stone-100">
+<div class="relative w-48 h-16">
+<svg class="w-full h-full text-stone-800" viewBox="0 0 200 60">
+<path class="signature-path" d="M10,40 Q30,10 40,30 T60,40 T80,20 T100,40 M110,40 Q130,10 140,30 T160,40 T180,20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<div class="absolute bottom-0 right-0 text-xs text-stone-400 font-sans tracking-widest uppercase opacity-60">Artist &amp; Founder</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer class="bg-stone-900 text-stone-400 px-6 py-16">
+<div class="mx-auto flex max-w-5xl flex-col items-center gap-10 text-center">
+<div class="font-serif text-2xl text-white tracking-widest">CF</div>
+<div class="flex gap-8">
+<a class="group text-stone-400 transition-all hover:text-white" href="#">
+<span class="material-symbols-outlined text-[24px]">chat_bubble</span>
+</a>
+<a class="group text-stone-400 transition-all hover:text-white" href="#">
+<span class="material-symbols-outlined text-[24px]">photo_camera</span>
+</a>
+<a class="group text-stone-400 transition-all hover:text-white" href="#">
+<span class="material-symbols-outlined text-[24px]">mail</span>
+</a>
+</div>
+<nav class="flex flex-wrap justify-center gap-x-8 gap-y-4 text-xs font-medium uppercase tracking-wider text-stone-500">
+<a class="hover:text-white transition-colors" href="#">Politica de Privacidad</a>
+<a class="hover:text-white transition-colors" href="#">Terminos de Servicio</a>
+<a class="hover:text-white transition-colors" href="#">Contacto</a>
+</nav>
+<p class="text-[10px] uppercase tracking-widest text-stone-600 mt-4">
+                    © 2023 Caro Frattini. All rights reserved.
+                </p>
+</div>
+</footer>
+</div>
+
+</body></html>

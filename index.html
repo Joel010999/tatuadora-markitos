@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Caro Frattini</title>
+
+    <!-- Scripts & Fonts -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;200;300;400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Dancing+Script:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet" />
+
+    <!-- Tailwind Configuration (Merged) -->
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#ee8c2b",
+                        "background-light": "#f8f7f6",
+                        "background-dark": "#221910",
+                        "surface-light": "#f9f9f9",
+                        "surface-dark": "#262626"
+                    },
+                    fontFamily: {
+                        display: ["Be Vietnam Pro", "sans-serif"],
+                        body: ["Be Vietnam Pro", "sans-serif"],
+                        serif: ["Playfair Display", "serif"],
+                        signature: ["Dancing Script", "cursive"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.25rem",
+                        lg: "0.5rem",
+                        xl: "0.75rem",
+                        "2xl": "1rem",
+                        full: "9999px",
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 6s ease-in-out 3s infinite',
+                        'draw': 'draw 4s ease-out forwards',
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'slide-in': 'slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                        'fade-in': 'fadeIn 0.3s ease-out forwards',
+                        'line-grow': 'lineGrow 0.3s ease-out forwards',
+                        'spin': 'spin 1s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        draw: {
+                            '0%': { strokeDasharray: '1000', strokeDashoffset: '1000' },
+                            '100%': { strokeDasharray: '1000', strokeDashoffset: '0' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        },
+                        slideIn: {
+                            '0%': { transform: 'translateX(20px)', opacity: '0' },
+                            '100%': { transform: 'translateX(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        lineGrow: {
+                            '0%': { width: '0%' },
+                            '100%': { width: '100%' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+
+    <!-- Combined Custom Styles -->
+    <style>
+        body {
+            font-family: "Be Vietnam Pro", sans-serif;
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Material Symbols Setup */
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+
+        /* Hero Secion 2 Specific */
+        .signature-path {
+            stroke-dasharray: 600;
+            stroke-dashoffset: 600;
+            animation: dash 3s ease-in-out forwards;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        /* Forms and Scrolling */
+        .no-scrollbar::-webkit-scrollbar,
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar,
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Process Section Paths */
+        .draw-path {
+            stroke-dasharray: 100;
+            stroke-dashoffset: 100;
+            animation: process-draw 1.5s ease-out forwards;
+        }
+
+        @keyframes process-draw {
+            to {
+                stroke-dashoffset: 0;
+            }
+        }
+
+        .draw-delay-1 {
+            animation-delay: 0.2s;
+        }
+
+        .draw-delay-2 {
+            animation-delay: 0.4s;
+        }
+
+        .draw-delay-3 {
+            animation-delay: 0.6s;
+        }
+
+        /* Masonry Grid */
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1rem;
+        }
+
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+            opacity: 0;
+        }
+
+        @media (min-width: 640px) {
+            .masonry-grid {
+                column-count: 2;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                column-count: 3;
+            }
+        }
+
+        .masonry-item:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .masonry-item:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .masonry-item:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .masonry-item:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .masonry-item:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        .masonry-item:nth-child(6) {
+            animation-delay: 0.6s;
+        }
+
+        /* Multi-step Form */
+        .step-content {
+            display: none;
+        }
+
+        .step-content.active {
+            display: block;
+            animation: slideIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-underlined {
+            border: none;
+            border-bottom: 1px solid #e5e7eb;
+            border-radius: 0;
+            background: transparent;
+            padding-left: 0;
+            padding-right: 0;
+            transition: all 0.3s ease;
+        }
+
+        .dark .input-underlined {
+            border-bottom-color: #524438;
+        }
+
+        .input-underlined:focus {
+            box-shadow: none;
+            border-bottom-color: transparent;
+            outline: none;
+        }
+
+        .input-line {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 2px;
+            width: 0;
+            background-color: #ee8c2b;
+            transition: width 0.3s ease;
+        }
+
+        .input-underlined:focus+.input-line {
+            width: 100%;
+        }
+
+        .loading-spinner {
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid white;
+            width: 20px;
+            height: 20px;
+            animation: spin 1s linear infinite;
+            display: none;
+        }
+
+        .btn-loading .loading-spinner {
+            display: block;
+        }
+
+        .btn-loading .btn-text {
+            display: none;
+        }
+
+        .progress-step {
+            transition: all 0.3s ease;
+        }
+
+        .progress-step.active {
+            background-color: #ee8c2b;
+            color: white;
+        }
+    </style>
+</head>
+
+<body class="bg-background-light text-slate-900 font-display antialiased selection:bg-primary/30">
+
+    <div class="relative flex min-h-screen w-full flex-col overflow-x-hidden">
+
+        <!-- Header -->
+        <header class="absolute top-0 z-50 flex w-full items-center justify-between px-6 py-6 text-white">
+            <div class="text-xl font-bold font-serif tracking-widest text-white/90">
+                CF
+            </div>
+            <button
+                class="flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-white/10 transition-colors">
+                <span class="material-symbols-outlined text-[28px]">menu</span>
+            </button>
+        </header>
+
+        <main class="flex-1">
+
+            <!-- ====== HERO & ABOUT ME SECTION (From Option 2) ====== -->
+            <section class="relative h-[90vh] min-h-[600px] w-full overflow-hidden bg-stone-900" id="hero">
+                <div class="absolute inset-0 z-0">
+                    <div class="absolute inset-0 bg-gradient-to-b from-black/40 via-transparent to-stone-900/90 z-10">
+                    </div>
+                    <img alt="Close up of artist tattooing intricate design"
+                        class="h-full w-full object-cover opacity-80"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0wRM0276ryuXl3GItaO0e2WHmw4cnd0izCMZL5wZXJnhwwH8y5LSQEMhyx1TXF27dw-Y_AMrATFU76RN925V-LmMQ8pH3X3VlOi0-JngMmOJhGyuz4tYWjtUILc6PRAQHUNVaIz0egn5n3Qv4Iu6SlGzODs3UaGlFmlrLfUuG4I7XwqIxAtWf3QreMWaP3zR6rxIeoP5t2yo59r8yltxtSowFVuqeitU90bj0TN1k17shdPQ44lYfD2S7CLHWMWXMFcvZ-KG4UrY" />
+                </div>
+                <div
+                    class="relative z-20 flex h-full flex-col items-center justify-end px-6 pb-20 text-center sm:justify-center sm:pb-0">
+                    <div class="flex max-w-3xl flex-col items-center gap-6 animate-fade-in-up">
+                        <span class="text-xs font-bold tracking-[0.2em] text-primary uppercase mb-2">Portfolio de
+                            Artista</span>
+                        <h1
+                            class="font-serif text-5xl font-medium leading-tight tracking-tight text-white sm:text-7xl md:text-8xl drop-shadow-lg">
+                            CARO<br />FRATTINI
+                        </h1>
+                        <div class="h-px w-24 bg-primary/80 my-2"></div>
+                        <p
+                            class="max-w-md text-sm font-light tracking-wide leading-relaxed text-stone-200 sm:text-base md:text-lg uppercase">
+                            Trabajos personalizados con identidad y detalle
+                        </p>
+                        <div class="mt-8 flex w-full flex-col gap-4 sm:w-auto sm:flex-row">
+                            <a href="#portfolio"
+                                class="inline-flex h-14 w-full items-center justify-center rounded-none border border-white bg-transparent px-8 text-xs font-bold tracking-[0.15em] text-white transition-all hover:bg-white hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-stone-900 sm:w-auto min-w-[200px]">
+                                VER TRABAJOS
+                            </a>
+                            <a href="#turno"
+                                class="inline-flex h-14 w-full items-center justify-center rounded-none bg-primary px-8 text-xs font-bold tracking-[0.15em] text-white shadow-xl shadow-black/20 transition-all hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-stone-900 sm:w-auto min-w-[200px]">
+                                SOLICITAR TURNO
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 text-white/50 animate-bounce">
+                    <span class="material-symbols-outlined">keyboard_arrow_down</span>
+                </div>
+            </section>
+
+            <section class="relative overflow-hidden bg-background-light py-24 md:py-32" id="about">
+                <div class="mx-auto max-w-7xl px-6 md:px-10">
+                    <div class="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-8">
+                        <div class="relative lg:col-span-5 lg:col-start-1">
+                            <div
+                                class="relative z-10 overflow-hidden rounded-sm shadow-2xl h-[460px] w-full lg:h-[600px]">
+                                <img alt="Retrato de Caro Frattini trabajando"
+                                    class="h-full w-full object-cover object-center grayscale hover:grayscale-0 transition-all duration-700 ease-in-out"
+                                    src="./tatuadora.jpg" />
+                                <div class="absolute inset-0 bg-gradient-to-t from-stone-900/40 to-transparent"></div>
+                            </div>
+                            <div
+                                class="absolute -bottom-6 -right-6 -z-0 h-48 w-48 border border-primary/30 lg:-bottom-10 lg:-left-10 lg:right-auto">
+                            </div>
+                            <div class="absolute -top-6 -left-6 z-0 h-full w-full bg-stone-100 lg:block hidden"></div>
+                        </div>
+                        <div
+                            class="relative z-20 flex flex-col justify-center lg:col-span-8 lg:col-start-5 lg:-ml-12 lg:mt-20">
+                            <div class="bg-white/90 p-8 shadow-xl backdrop-blur-sm lg:p-12 xl:p-16">
+                                <span class="mb-4 block text-xs font-bold uppercase tracking-[0.2em] text-primary">Sobre
+                                    Mí</span>
+                                <h2 class="mb-6 font-serif text-4xl italic text-slate-900 md:text-5xl lg:text-6xl">
+                                    Arte que cuenta<br /> <span class="text-stone-400">tu historia</span>
+                                </h2>
+                                <p class="mb-8 text-base font-light leading-relaxed text-slate-600 md:text-lg">
+                                    Mi enfoque combina una técnica precisa con una visión artística única. No soy solo
+                                    una tatuadora; soy una narradora visual. Cada diseño es una pieza colaborativa
+                                    creada para reflejar tu identidad personal, transformando ideas abstractas en arte
+                                    permanente.
+                                </p>
+                                <div class="mb-10 grid gap-6 sm:grid-cols-3">
+                                    <div class="flex flex-col items-center gap-3 text-center sm:items-start sm:text-left animate-float"
+                                        style="animation-delay: 0s;">
+                                        <div
+                                            class="flex h-12 w-12 items-center justify-center rounded-full bg-stone-50 text-primary shadow-sm">
+                                            <span class="material-symbols-outlined text-2xl">brush</span>
+                                        </div>
+                                        <span
+                                            class="text-xs font-bold uppercase tracking-wider text-slate-900">Personalizado</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-3 text-center sm:items-start sm:text-left animate-float"
+                                        style="animation-delay: 1.5s;">
+                                        <div
+                                            class="flex h-12 w-12 items-center justify-center rounded-full bg-stone-50 text-primary shadow-sm">
+                                            <span class="material-symbols-outlined text-2xl">auto_awesome</span>
+                                        </div>
+                                        <span
+                                            class="text-xs font-bold uppercase tracking-wider text-slate-900">Exclusivo</span>
+                                    </div>
+                                    <div class="flex flex-col items-center gap-3 text-center sm:items-start sm:text-left animate-float"
+                                        style="animation-delay: 3s;">
+                                        <div
+                                            class="flex h-12 w-12 items-center justify-center rounded-full bg-stone-50 text-primary shadow-sm">
+                                            <span class="material-symbols-outlined text-2xl">person_check</span>
+                                        </div>
+                                        <span
+                                            class="text-xs font-bold uppercase tracking-wider text-slate-900">Privado</span>
+                                    </div>
+                                </div>
+                                <div
+                                    class="flex w-full items-end justify-end sm:justify-start pt-4 border-t border-stone-100">
+                                    <div class="relative w-48 h-16">
+                                        <svg class="w-full h-full text-stone-800" viewBox="0 0 200 60">
+                                            <path class="signature-path"
+                                                d="M10,40 Q30,10 40,30 T60,40 T80,20 T100,40 M110,40 Q130,10 140,30 T160,40 T180,20"
+                                                fill="none" stroke="currentColor" stroke-linecap="round"
+                                                stroke-linejoin="round" stroke-width="2"></path>
+                                        </svg>
+                                        <div
+                                            class="absolute bottom-0 right-0 text-xs text-stone-400 font-sans tracking-widest uppercase opacity-60">
+                                            Artist &amp; Founder</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== WORK GALLERY & PORTFOLIO SECTION ====== -->
+            <section class="bg-surface-light dark:bg-background-dark py-24" id="portfolio">
+                <div
+                    class="relative flex flex-col mx-auto max-w-5xl shadow-xl bg-white dark:bg-neutral-900 rounded-3xl overflow-hidden py-12 px-6 sm:px-12">
+                    <div class="pb-6">
+                        <span
+                            class="mb-4 block text-xs font-bold uppercase tracking-[0.2em] text-primary">Galería</span>
+                        <h2 class="text-4xl font-display font-light text-slate-900 dark:text-white leading-tight mb-3">
+                            Portafolio</h2>
+                        <p class="text-base text-slate-500 dark:text-slate-400 font-light max-w-md leading-relaxed">
+                            Una selección curada de trabajos recientes. Arte permanente con atención al detalle.
+                        </p>
+                    </div>
+
+                    <div class="sticky top-[88px] z-20 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-sm pb-8 pt-2">
+                        <div class="flex gap-3 overflow-x-auto scrollbar-hide snap-x">
+                            <button
+                                class="snap-start shrink-0 px-6 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-lg shadow-slate-900/10 transition-transform active:scale-95 whitespace-nowrap">
+                                Diseños personalizados
+                            </button>
+                            <button
+                                class="snap-start shrink-0 px-6 py-2.5 rounded-full bg-surface-light dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-100 dark:hover:bg-neutral-700 transition-colors whitespace-nowrap">
+                                Línea fina
+                            </button>
+                            <button
+                                class="snap-start shrink-0 px-6 py-2.5 rounded-full bg-surface-light dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-100 dark:hover:bg-neutral-700 transition-colors whitespace-nowrap">
+                                Proyectos recientes
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="masonry-grid mb-8">
+                        <div
+                            class="masonry-item animate-fade-in-up group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-neutral-800">
+                            <img alt="Tatuaje personalizado diseño 1"
+                                class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                                src="./1.jpg" />
+                            <div
+                                class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                            </div>
+                            <div
+                                class="absolute inset-0 flex items-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <span
+                                    class="text-xs font-semibold bg-white/90 text-slate-900 px-3 py-1.5 rounded-full shadow-sm backdrop-blur-sm">Floral</span>
+                            </div>
+                        </div>
+                        <div
+                            class="masonry-item animate-fade-in-up group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-neutral-800">
+                            <img alt="Tatuaje diseño 2"
+                                class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                                src="./2.jpg" />
+                            <div
+                                class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                            </div>
+                        </div>
+                        <div
+                            class="masonry-item animate-fade-in-up group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-neutral-800">
+                            <img alt="Tatuaje diseño 3"
+                                class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                                src="./3.jpg" />
+                            <div
+                                class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                            </div>
+                        </div>
+                        <div
+                            class="masonry-item animate-fade-in-up group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-neutral-800">
+                            <img alt="Tatuaje diseño 4"
+                                class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                                src="./4.jpg" />
+                            <div
+                                class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                            </div>
+                            <div
+                                class="absolute inset-0 flex items-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                                <span
+                                    class="text-xs font-semibold bg-white/90 text-slate-900 px-3 py-1.5 rounded-full shadow-sm backdrop-blur-sm">Línea
+                                    Fina</span>
+                            </div>
+                        </div>
+                        <div
+                            class="masonry-item animate-fade-in-up group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-neutral-800">
+                            <img alt="Tatuaje diseño 5"
+                                class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                                src="./5.jpg" />
+                            <div
+                                class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                            </div>
+                        </div>
+                        <div
+                            class="masonry-item animate-fade-in-up group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-neutral-800">
+                            <img alt="Tatuaje diseño 6"
+                                class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105"
+                                src="./6.jpg" />
+                            <div
+                                class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== PROCESS OF WORK SECTION ====== -->
+            <section class="bg-background-light dark:bg-background-dark py-24" id="proceso">
+                <div class="px-6 w-full mx-auto max-w-2xl">
+                    <div class="mb-16 text-center">
+                        <span
+                            class="mb-4 block text-xs font-bold uppercase tracking-[0.2em] text-primary">Workflow</span>
+                        <h2 class="text-4xl font-extralight tracking-tight mb-4 text-slate-900 dark:text-slate-50">Cómo
+                            Trabajo</h2>
+                        <p
+                            class="text-slate-500 dark:text-slate-400 text-base font-light leading-relaxed max-w-md mx-auto">
+                            Un viaje colaborativo para crear tu pieza única. Sigue estos pasos para agendar tu cita.
+                        </p>
+                    </div>
+
+                    <div class="relative space-y-24 pb-12 process-steps-container">
+                        <div
+                            class="absolute left-6 top-0 bottom-0 w-px bg-slate-200 dark:bg-slate-800 -z-10 md:left-1/2 md:-translate-x-1/2">
+                        </div>
+
+                        <div
+                            class="process-step relative z-10 flex flex-row items-start md:items-center gap-4 md:gap-6">
+                            <div
+                                class="flex-shrink-0 flex flex-col items-center w-12 pt-1 md:order-2 md:mx-6 bg-background-light dark:bg-background-dark py-2">
+                                <div
+                                    class="flex items-center justify-center w-12 h-12 rounded-full bg-white dark:bg-[#2a2016] border border-slate-200 dark:border-slate-700 shadow-sm text-primary font-medium text-lg">
+                                    01
+                                </div>
+                            </div>
+                            <div
+                                class="flex-1 md:order-1 md:text-right bg-background-light dark:bg-background-dark py-2 md:pr-4 pl-0">
+                                <h3 class="text-2xl font-light text-slate-900 dark:text-slate-50 mb-2">Envías tu idea
+                                </h3>
+                                <p class="text-sm font-light text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    Completa el formulario con tu concepto de diseño, ubicación y referencias de tamaño
+                                    para comenzar.
+                                </p>
+                            </div>
+                            <div class="hidden md:block flex-1 md:order-3">
+                                <div class="w-16 h-16 opacity-80 text-primary md:ml-4">
+                                    <svg class="w-full h-full" fill="none" stroke="currentColor" stroke-linecap="round"
+                                        stroke-linejoin="round" stroke-width="1" viewBox="0 0 24 24">
+                                        <path class="draw-path"
+                                            d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                                        </path>
+                                        <polyline class="draw-path draw-delay-1" points="22,6 12,13 2,6"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="process-step relative z-20 flex flex-row items-start md:items-center gap-4 md:gap-6">
+                            <div
+                                class="flex-shrink-0 flex flex-col items-center w-12 pt-1 md:order-2 md:mx-6 bg-background-light dark:bg-background-dark py-2">
+                                <div
+                                    class="flex items-center justify-center w-12 h-12 rounded-full bg-white dark:bg-[#2a2016] border border-slate-200 dark:border-slate-700 shadow-sm text-slate-400 dark:text-slate-500 font-medium text-lg">
+                                    02
+                                </div>
+                            </div>
+                            <div class="hidden md:flex flex-1 md:order-1 justify-end">
+                                <div class="w-16 h-16 opacity-80 text-primary md:mr-4">
+                                    <svg class="w-full h-full" fill="none" stroke="currentColor" stroke-linecap="round"
+                                        stroke-linejoin="round" stroke-width="1" viewBox="0 0 24 24">
+                                        <path class="draw-path"
+                                            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                        <polyline class="draw-path draw-delay-1" points="14 2 14 8 20 8"></polyline>
+                                        <line class="draw-path draw-delay-2" x1="16" x2="8" y1="13" y2="13"></line>
+                                        <line class="draw-path draw-delay-2" x1="16" x2="8" y1="17" y2="17"></line>
+                                        <polyline class="draw-path draw-delay-2" points="10 9 9 9 8 9"></polyline>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div
+                                class="flex-1 md:order-3 bg-background-light dark:bg-background-dark py-2 md:pl-4 pl-0 w-full">
+                                <h3 class="text-2xl font-light text-slate-900 dark:text-slate-50 mb-2">Evalúo la
+                                    propuesta</h3>
+                                <p
+                                    class="text-sm font-light text-slate-600 dark:text-slate-400 leading-relaxed md:pr-4">
+                                    Revisaré tu solicitud para asegurarme de que se alinee con mi estilo artístico y
+                                    disponibilidad actual.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div
+                            class="process-step relative z-30 flex flex-row items-start md:items-center gap-4 md:gap-6">
+                            <div
+                                class="flex-shrink-0 flex flex-col items-center w-12 pt-1 md:order-2 md:mx-6 bg-background-light dark:bg-background-dark py-2">
+                                <div
+                                    class="flex items-center justify-center w-12 h-12 rounded-full bg-white dark:bg-[#2a2016] border border-slate-200 dark:border-slate-700 shadow-sm text-slate-400 dark:text-slate-500 font-medium text-lg">
+                                    03
+                                </div>
+                            </div>
+                            <div
+                                class="flex-1 md:order-1 md:text-right bg-background-light dark:bg-background-dark py-2 md:pr-4 pl-0">
+                                <h3 class="text-2xl font-light text-slate-900 dark:text-slate-50 mb-2">Coordinamos
+                                    diseño</h3>
+                                <p class="text-sm font-light text-slate-600 dark:text-slate-400 leading-relaxed">
+                                    Ultimamos los detalles del diseño y acordamos un presupuesto estimado personalizado
+                                    para el proyecto.
+                                </p>
+                            </div>
+                            <div class="hidden md:block flex-1 md:order-3">
+                                <div class="w-16 h-16 opacity-80 text-primary md:ml-4">
+                                    <svg class="w-full h-full" fill="none" stroke="currentColor" stroke-linecap="round"
+                                        stroke-linejoin="round" stroke-width="1" viewBox="0 0 24 24">
+                                        <circle class="draw-path" cx="12" cy="12" r="10"></circle>
+                                        <path class="draw-path draw-delay-1"
+                                            d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+                                        <path class="draw-path draw-delay-2" d="M2 12h20"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div
+                            class="process-step relative z-40 flex flex-row items-start md:items-center gap-4 md:gap-6">
+                            <div
+                                class="flex-shrink-0 flex flex-col items-center w-12 pt-1 md:order-2 md:mx-6 bg-background-light dark:bg-background-dark py-2">
+                                <div
+                                    class="flex items-center justify-center w-12 h-12 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 shadow-lg font-medium text-lg">
+                                    04
+                                </div>
+                            </div>
+                            <div class="hidden md:flex flex-1 md:order-1 justify-end">
+                                <div class="w-16 h-16 opacity-80 text-primary md:mr-4">
+                                    <svg class="w-full h-full" fill="none" stroke="currentColor" stroke-linecap="round"
+                                        stroke-linejoin="round" stroke-width="1" viewBox="0 0 24 24">
+                                        <rect class="draw-path" height="18" rx="2" ry="2" width="18" x="3" y="4"></rect>
+                                        <line class="draw-path draw-delay-1" x1="16" x2="16" y1="2" y2="6"></line>
+                                        <line class="draw-path draw-delay-1" x1="8" x2="8" y1="2" y2="6"></line>
+                                        <line class="draw-path draw-delay-2" x1="3" x2="21" y1="10" y2="10"></line>
+                                        <path class="draw-path draw-delay-3" d="M9 16l2 2 4-4"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div
+                                class="flex-1 md:order-3 bg-background-light dark:bg-background-dark py-2 md:pl-4 pl-0 w-full">
+                                <h3 class="text-2xl font-light text-slate-900 dark:text-slate-50 mb-2">Confirmamos turno
+                                </h3>
+                                <p
+                                    class="text-sm font-light text-slate-600 dark:text-slate-400 leading-relaxed md:pr-4">
+                                    Asegura tu fecha con una seña. Recibirás una guía de preparación completa antes de
+                                    tu visita.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- ====== APPOINTMENT REQUEST FORM SECTION ====== -->
+            <section class="bg-stone-50 py-24" id="turno">
+                <div class="mx-auto max-w-4xl px-6 relative">
+
+                    <div class="text-center mb-16">
+                        <span class="mb-4 block text-xs font-bold uppercase tracking-[0.2em] text-primary">Solicitud de
+                            Turno</span>
+                        <h2 class="text-4xl font-display font-light text-slate-900 leading-tight mb-3">¿Tenés una idea?
+                        </h2>
+                    </div>
+
+                    <!-- Simplified Multistep Form Embed Style for the unified page -->
+                    <div
+                        class="relative flex w-full flex-col overflow-hidden shadow-2xl bg-white rounded-3xl pb-[90px] mx-auto max-w-3xl">
+
+                        <div
+                            class="flex items-center px-8 pt-8 pb-4 justify-between bg-white z-10 border-b border-gray-100">
+                            <h3 class="font-bold text-lg text-slate-800">Cuestionario</h3>
+                            <div
+                                class="flex flex-col items-center bg-stone-50 px-4 py-2 rounded-full border border-stone-200">
+                                <span class="text-xs font-bold uppercase tracking-widest text-primary">Paso <span
+                                        id="current-step-label">1</span>/3</span>
+                            </div>
+                        </div>
+
+                        <div class="px-8 py-px bg-gray-50">
+                            <div class="flex justify-between items-center relative py-6">
+                                <div
+                                    class="absolute top-1/2 left-0 w-full h-0.5 bg-gray-200 -z-10 transform -translate-y-1/2">
+                                </div>
+                                <div class="progress-bar-fill absolute top-1/2 left-0 h-0.5 bg-primary -z-10 transform -translate-y-1/2 transition-all duration-500"
+                                    id="progress-line" style="width: 0%"></div>
+
+                                <div class="progress-step active w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center text-xs font-bold z-10 border-4 border-gray-50 shadow-sm"
+                                    data-step="1">1</div>
+                                <div class="progress-step w-8 h-8 rounded-full bg-white text-gray-400 flex items-center justify-center text-xs font-bold z-10 border-4 border-gray-50 shadow-sm"
+                                    data-step="2">2</div>
+                                <div class="progress-step w-8 h-8 rounded-full bg-white text-gray-400 flex items-center justify-center text-xs font-bold z-10 border-4 border-gray-50 shadow-sm"
+                                    data-step="3">3</div>
+                            </div>
+                        </div>
+
+                        <div class="px-8 py-8 min-h-[350px]">
+                            <!-- Step 1 -->
+                            <div class="step-content active" id="step-1">
+                                <h2 class="text-2xl font-bold text-[#181411] mb-2">Vamos a conocernos</h2>
+                                <p class="text-gray-500 text-sm mb-8 leading-relaxed">Contame quién sos para poder
+                                    personalizar tu experiencia.</p>
+
+                                <div class="space-y-8">
+                                    <label class="block input-group group">
+                                        <span
+                                            class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1 block transition-colors group-focus-within:text-primary">Nombre
+                                            completo</span>
+                                        <input
+                                            class="input-underlined w-full py-3 text-lg text-[#181411] placeholder-gray-300"
+                                            placeholder="Ej: Caro Frattini" type="text" />
+                                        <span class="input-line"></span>
+                                    </label>
+
+                                    <label class="block input-group group">
+                                        <span
+                                            class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1 block transition-colors group-focus-within:text-primary">Tu
+                                            Email</span>
+                                        <input
+                                            class="input-underlined w-full py-3 text-lg text-[#181411] placeholder-gray-300"
+                                            placeholder="tu@email.com" type="email" />
+                                        <span class="input-line"></span>
+                                    </label>
+
+                                    <div class="flex flex-col sm:flex-row gap-6">
+                                        <label class="block input-group group w-full sm:w-1/3">
+                                            <span
+                                                class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1 block transition-colors group-focus-within:text-primary">Edad</span>
+                                            <input
+                                                class="input-underlined w-full py-3 text-lg text-[#181411] placeholder-gray-300"
+                                                placeholder="25" type="number" />
+                                            <span class="input-line"></span>
+                                        </label>
+                                        <label class="block input-group group w-full sm:w-2/3">
+                                            <span
+                                                class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1 block transition-colors group-focus-within:text-primary">WhatsApp</span>
+                                            <input
+                                                class="input-underlined w-full py-3 text-lg text-[#181411] placeholder-gray-300"
+                                                placeholder="+54 9 11..." type="tel" />
+                                            <span class="input-line"></span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Step 2 -->
+                            <div class="step-content" id="step-2">
+                                <h2 class="text-2xl font-bold text-[#181411] mb-2">Sobre tu idea</h2>
+                                <p class="text-gray-500 text-sm mb-8 leading-relaxed">Detalles técnicos para dar forma a
+                                    lo que imaginás.</p>
+
+                                <div class="space-y-8">
+                                    <label class="block input-group group">
+                                        <span
+                                            class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1 block transition-colors group-focus-within:text-primary">¿Qué
+                                            querés realizar?</span>
+                                        <div class="relative">
+                                            <select
+                                                class="input-underlined w-full py-3 text-lg text-[#181411] appearance-none cursor-pointer bg-none">
+                                                <option class="text-gray-300" disabled="" selected="" value="">
+                                                    Seleccionar opción</option>
+                                                <option value="tattoo">Tatuaje Personalizado</option>
+                                                <option value="microblading">Microblading</option>
+                                                <option value="cosmetic">Tatuaje Cosmético</option>
+                                                <option value="coverup">Cover Up</option>
+                                            </select>
+                                            <span class="input-line"></span>
+                                            <span
+                                                class="material-symbols-outlined absolute right-0 top-1/2 -translate-y-1/2 text-gray-400 pointer-events-none">expand_more</span>
+                                        </div>
+                                    </label>
+
+                                    <label class="block input-group group">
+                                        <span
+                                            class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1 block transition-colors group-focus-within:text-primary">Zona
+                                            del cuerpo</span>
+                                        <input
+                                            class="input-underlined w-full py-3 text-lg text-[#181411] placeholder-gray-300"
+                                            placeholder="Ej: Antebrazo interno" type="text" />
+                                        <span class="input-line"></span>
+                                    </label>
+
+                                    <label class="block input-group group">
+                                        <span
+                                            class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1 block transition-colors group-focus-within:text-primary">Tamaño
+                                            aproximado (cm)</span>
+                                        <input
+                                            class="input-underlined w-full py-3 text-lg text-[#181411] placeholder-gray-300"
+                                            placeholder="Ej: 15x5 cm" type="text" />
+                                        <span class="input-line"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Step 3 -->
+                            <div class="step-content" id="step-3">
+                                <h2 class="text-2xl font-bold text-[#181411] mb-2">El concepto</h2>
+                                <p class="text-gray-500 text-sm mb-8 leading-relaxed">Contame más detalles. Si tenés una
+                                    referencia visual, ayuda mucho.</p>
+                                <div class="space-y-8">
+                                    <label class="block input-group group">
+                                        <span
+                                            class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1 block transition-colors group-focus-within:text-primary">Descripción
+                                            de la idea</span>
+                                        <textarea
+                                            class="input-underlined w-full py-3 text-lg text-[#181411] placeholder-gray-300 resize-none min-h-[100px]"
+                                            placeholder="Contame qué tenés en mente, estilo, elementos que te gustaría incluir..."></textarea>
+                                        <span class="input-line"></span>
+                                    </label>
+
+                                    <div class="flex flex-col w-full group pt-2">
+                                        <span
+                                            class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3 block">Referencia
+                                            (Opcional)</span>
+                                        <label
+                                            class="flex flex-col items-center justify-center w-full h-32 border border-dashed border-gray-300 rounded-xl cursor-pointer bg-gray-50/50 hover:bg-gray-50 transition-all hover:border-primary/50 relative overflow-hidden group">
+                                            <div
+                                                class="absolute inset-0 bg-primary/0 group-hover:bg-primary/5 transition-colors">
+                                            </div>
+                                            <div
+                                                class="flex flex-col items-center justify-center text-gray-400 group-hover:text-primary transition-colors relative z-10">
+                                                <span
+                                                    class="material-symbols-outlined text-[32px] mb-2 opacity-60">add_photo_alternate</span>
+                                                <p class="text-xs font-medium text-center px-4">Toca para subir imagen
+                                                </p>
+                                            </div>
+                                            <input class="hidden" type="file" />
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Navigation Footer -->
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-white border-t border-gray-100 flex gap-4">
+                            <button
+                                class="hidden items-center justify-center w-14 h-14 rounded-xl bg-gray-100 text-[#181411] hover:bg-gray-200 transition-colors"
+                                id="prev-btn" onclick="changeStep(-1)">
+                                <span class="material-symbols-outlined">arrow_back</span>
+                            </button>
+                            <button
+                                class="flex-1 flex items-center justify-center rounded-xl h-14 px-6 bg-slate-900 text-white text-[15px] font-bold tracking-wide hover:opacity-90 active:scale-[0.98] transition-all shadow-lg"
+                                id="next-btn" onclick="changeStep(1)">
+                                CONTINUAR
+                                <span class="material-symbols-outlined ml-2 text-sm">arrow_forward</span>
+                            </button>
+                            <button
+                                class="hidden flex-1 items-center justify-center rounded-xl h-14 px-6 bg-primary text-white text-[15px] font-bold tracking-wide hover:opacity-90 active:scale-[0.98] transition-all shadow-lg shadow-orange-500/20"
+                                id="submit-btn" onclick="submitForm(this)">
+                                <span class="btn-text">ENVIAR SOLICITUD</span>
+                                <div class="loading-spinner"></div>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-stone-900 text-stone-400 px-6 py-16">
+            <div class="mx-auto flex max-w-5xl flex-col items-center gap-10 text-center">
+                <div class="flex gap-8 items-center justify-center mb-2">
+                    <a class="group text-stone-400 transition-all hover:text-white" href="#" aria-label="Gmail">
+                        <span class="material-symbols-outlined text-[32px]">mail</span>
+                    </a>
+                    <a class="group text-stone-400 transition-all hover:text-white flex items-center justify-center w-[32px] h-[32px]"
+                        href="https://www.instagram.com/carofrattini.tto/" target="_blank" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7">
+                            <path
+                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                        </svg>
+                    </a>
+                </div>
+                <p class="text-[10px] uppercase tracking-widest text-stone-600 mt-4">
+                    <a href="https://renderbyte.net" target="_blank"
+                        class="hover:text-white transition-colors">RenderByte.</a> | Todos los derechos reservados.
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts for interactivity -->
+    <script>
+        // --- Process Section Animation Observer ---
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const paths = entry.target.querySelectorAll('.draw-path');
+                        paths.forEach(path => {
+                            path.style.animationPlayState = 'running';
+                        });
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            const steps = document.querySelectorAll('.process-step');
+            steps.forEach(step => {
+                const paths = step.querySelectorAll('.draw-path');
+                paths.forEach(path => path.style.animationPlayState = 'paused');
+                observer.observe(step);
+            });
+        });
+
+        // --- Multi-step Form Logic ---
+        let currentStep = 1;
+        const totalSteps = 3;
+
+        function updateUI() {
+            // Update Progress Steps
+            document.querySelectorAll('.progress-step').forEach(step => {
+                const stepNum = parseInt(step.dataset.step);
+                if (stepNum <= currentStep) {
+                    step.classList.add('active');
+                    step.classList.remove('bg-white', 'text-gray-400');
+                    step.classList.add('bg-primary', 'text-white');
+                } else {
+                    step.classList.remove('active', 'bg-primary', 'text-white');
+                    step.classList.add('bg-white', 'text-gray-400');
+                }
+            });
+
+            // Update Progress Line
+            const progressPercentage = ((currentStep - 1) / (totalSteps - 1)) * 100;
+            document.getElementById('progress-line').style.width = `${progressPercentage}%`;
+
+            // Update Content Visibility
+            document.querySelectorAll('.step-content').forEach((content, index) => {
+                if (index + 1 === currentStep) {
+                    content.classList.add('active');
+                } else {
+                    content.classList.remove('active');
+                }
+            });
+
+            // Update Header Label
+            document.getElementById('current-step-label').innerText = currentStep;
+
+            // Update Buttons
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+
+            if (currentStep === 1) {
+                prevBtn.classList.add('hidden');
+                prevBtn.classList.remove('flex');
+            } else {
+                prevBtn.classList.remove('hidden');
+                prevBtn.classList.add('flex');
+            }
+
+            if (currentStep === totalSteps) {
+                nextBtn.classList.add('hidden');
+                nextBtn.classList.remove('flex');
+                submitBtn.classList.remove('hidden');
+                submitBtn.classList.add('flex');
+            } else {
+                nextBtn.classList.remove('hidden');
+                nextBtn.classList.add('flex');
+                submitBtn.classList.add('hidden');
+                submitBtn.classList.remove('flex');
+            }
+        }
+
+        function changeStep(direction) {
+            const newStep = currentStep + direction;
+            if (newStep >= 1 && newStep <= totalSteps) {
+                currentStep = newStep;
+                updateUI();
+            }
+        }
+
+        function submitForm(btn) {
+            btn.classList.add('btn-loading');
+            // Simulate API call
+            setTimeout(() => {
+                btn.classList.remove('btn-loading');
+                alert('¡Solicitud enviada con éxito!');
+                // Reset to step 1
+                currentStep = 1;
+                updateUI();
+                // Clear inputs if needed here
+            }, 2000);
+        }
+
+        // Initialize form UI
+        updateUI();
+    </script>
+</body>
+
+</html>

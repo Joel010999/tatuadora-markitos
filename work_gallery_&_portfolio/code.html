@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Caro Frattini - Portafolio Masonry</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ee8c2b",
+                        "background-light": "#ffffff",
+                        "background-dark": "#1a1a1a",
+                        "surface-light": "#f9f9f9",
+                        "surface-dark": "#262626"
+                    },
+                    fontFamily: {
+                        "display": ["Be Vietnam Pro", "sans-serif"],
+                        "body": ["Be Vietnam Pro", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                    animation: {
+                        'fade-in-up': 'fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+                    },
+                    keyframes: {
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: "Be Vietnam Pro", sans-serif;
+            min-height: max(884px, 100dvh);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+            font-size: 24px; 
+        }
+        .scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }.masonry-grid {
+            column-count: 2;
+            column-gap: 1rem;
+        }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+            opacity: 0;}.masonry-item:nth-child(1) { animation-delay: 0.1s; }
+        .masonry-item:nth-child(2) { animation-delay: 0.2s; }
+        .masonry-item:nth-child(3) { animation-delay: 0.3s; }
+        .masonry-item:nth-child(4) { animation-delay: 0.4s; }
+        .masonry-item:nth-child(5) { animation-delay: 0.5s; }
+        .masonry-item:nth-child(6) { animation-delay: 0.6s; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased selection:bg-primary/20">
+<div class="relative flex h-auto min-h-screen w-full flex-col overflow-x-hidden max-w-md mx-auto shadow-2xl bg-white dark:bg-neutral-900">
+<header class="flex items-center justify-between px-8 py-8 bg-white/90 dark:bg-neutral-900/90 backdrop-blur-sm sticky top-0 z-30 transition-all duration-300 border-b border-transparent dark:border-neutral-800">
+<h1 class="text-xl font-semibold tracking-tight text-slate-900 dark:text-white">Caro Frattini</h1>
+<div class="flex items-center gap-4">
+<button class="text-slate-800 dark:text-slate-200 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<div class="px-8 pb-6 pt-4">
+<h2 class="text-4xl font-display font-light text-slate-900 dark:text-white leading-tight mb-3">Portafolio</h2>
+<p class="text-base text-slate-500 dark:text-slate-400 font-light max-w-xs leading-relaxed">
+            Una selección curada de trabajos recientes. Arte permanente con atención al detalle.
+        </p>
+</div>
+<div class="sticky top-[88px] z-20 bg-white/95 dark:bg-neutral-900/95 backdrop-blur-sm pb-4 pt-2">
+<div class="flex gap-3 px-8 overflow-x-auto scrollbar-hide snap-x">
+<button class="snap-start shrink-0 px-6 py-2.5 rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-sm font-medium shadow-lg shadow-slate-900/10 transition-transform active:scale-95 whitespace-nowrap">
+                Diseños personalizados
+            </button>
+<button class="snap-start shrink-0 px-6 py-2.5 rounded-full bg-surface-light dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-100 dark:hover:bg-neutral-700 transition-colors whitespace-nowrap">
+                Línea fina
+            </button>
+<button class="snap-start shrink-0 px-6 py-2.5 rounded-full bg-surface-light dark:bg-neutral-800 border border-slate-200 dark:border-neutral-700 text-slate-600 dark:text-slate-300 text-sm font-medium hover:bg-slate-100 dark:hover:bg-neutral-700 transition-colors whitespace-nowrap">
+                Proyectos recientes
+            </button>
+</div>
+</div>
+<main class="flex-1 px-8 pb-12 pt-4">
+<div class="masonry-grid mb-16">
+<div class="masonry-item animate-fade-in-up group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-neutral-800">
+<img alt="Detailed floral tattoo on arm" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCfb77JWU-D7-2DCm4tY-_SnNodJntsWD_8p3Qp_boy2eMIcHP656O7zrZJOzMERluNr5CcfRrXKAhGpz9jZWF7072L0mVurC8B2jcs59PRU2CEHmN-GAZsy9l9Xc4bKO8zH3ja540uZmoXydWAmEdCetor7iZHE450fviPd7Z_fYgZl_94favk9YbC7-kchf_5WTCvqt-EHWHZfoMvNC2YrzVGYq_Kga_WcIR288fodOfR68-NcWoM7XZIz-BUqg6gOwzV7ClgDkk"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+<div class="absolute inset-0 flex items-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-xs font-semibold bg-white/90 text-slate-900 px-3 py-1.5 rounded-full shadow-sm backdrop-blur-sm">Floral</span>
+</div>
+</div>
+<div class="masonry-item animate-fade-in-up group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-neutral-800">
+<img alt="Geometric abstract tattoo design" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAM6WcKb7RFEQyZBtfmoYKI12L59oXIko8jvdqLzzfjYVJ3nOWSWZX2f9bIDaIWJ5MfMQRe_oqanTDh1ba15XXVRgGYT9MmxBoxzhh-8Y88bSvl649YPjLJOdsMzkyn6XAH5Wzy_3Mz2gOGXT5AtjRGqII9rvKIy2YmtKt9RUXJlkY1vRN2Km0j_-Dwpa-BYFdSHpGjOwSSPzbfo3IFlHRaeA0WOTgcFdbiREkr1edLF6IYSdmzJSsxHVd6FDzIH_aN1V7O9CFDSy0"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+</div>
+<div class="masonry-item animate-fade-in-up group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-neutral-800">
+<img alt="Small delicate wrist tattoo" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqd3gJ9eyAM4OkQuwJKB-oNomFd85Up8ByF1TTTPzHticC8X1jQJSuVCOlewjVUKsrMVcl4_8SaUz4RuEF87YknuU4e6QchgSw1Vc5Zz_feE0rzEB_9Jvj3f-fq5HHw_2tqqkWgRuZDNeVP02V1hK02kLVBOL6lVtRZmyKbQAswDlkY6BqKuky4x6_CVA4WBis0xHDdrRUdFE4lDu_iDyVly56dYgaBeg70YEIBem1rJGRgsWndAnrr8nr2U52a206PTnsAOayEqI"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+</div>
+<div class="masonry-item animate-fade-in-up group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-neutral-800">
+<img alt="Minimalist fine line tattoo" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdnSTlwcgpLvCVcIxPpIBjnN-jbB99XPIvTILSGX8QKyxC8RK1hYJXa0BuuBAtyJDYUIjlQ23MmsYfMH1mZ4h3kXuMl6lOE8C7cKvbI6VMREsfSE8Refv1gwKfZeRL9tc796tWaby7Qp3pKyqewKoI-qIjD0mXmZ0LXDbPnvBGEVTEODoJcwqHvCLsBSwy2_ZJ-9NbrjG1g_zeH7Xgr72D-4wvqMiDAix3rBZ8FHifsOoUYz53FAvq_MAcaV1XfzE5qqy7eYK-UjM"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+<div class="absolute inset-0 flex items-end p-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+<span class="text-xs font-semibold bg-white/90 text-slate-900 px-3 py-1.5 rounded-full shadow-sm backdrop-blur-sm">Minimalista</span>
+</div>
+</div>
+<div class="masonry-item animate-fade-in-up group relative overflow-hidden rounded-2xl bg-slate-100 dark:bg-neutral-800">
+<img alt="Detailed sleeve tattoo work" class="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDP64qo7Xc5YCf3UeXv7c6nBvAMUmux81Obsumu6D-lsjPahgZawh2FwH6QzcqwkW74pPqsXLb_-WzLX6WIzicHkvRLdYLLE9sHzpP1xpH9iurAleaCF49zNErTqjtheHt2dDL2LIUACqtvz8S2lo0JbJnUyzwpxVrdYsrES-vkPU1Z0PO3lyWKG4HIELodpZUU3BGCa5ve5dmkJN6JVekgtlk-LODbXPqF4kTacN8qui6dnrVBw4xGAOF2i5uOhazS5KyOr61h-4w"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
+</div>
+<div class="masonry-item animate-fade-in-up flex flex-col justify-center items-center py-12 rounded-2xl border-2 border-dashed border-slate-200 dark:border-neutral-700 bg-surface-light dark:bg-neutral-800/50 text-center hover:bg-slate-50 dark:hover:bg-neutral-800 transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-slate-400 mb-2">arrow_forward</span>
+<span class="text-sm font-medium text-slate-600 dark:text-slate-300">Ver más</span>
+</div>
+</div>
+<div class="relative overflow-hidden rounded-3xl bg-slate-900 dark:bg-primary text-white p-8 shadow-2xl transform transition-transform hover:scale-[1.01]">
+<div class="absolute top-0 right-0 -mt-8 -mr-8 w-40 h-40 rounded-full bg-white/5 blur-2xl"></div>
+<div class="absolute bottom-0 left-0 -mb-8 -ml-8 w-40 h-40 rounded-full bg-primary/20 dark:bg-white/10 blur-2xl"></div>
+<div class="relative z-10 flex flex-col items-center text-center space-y-6">
+<div>
+<h3 class="text-2xl font-semibold mb-3 tracking-tight text-white dark:text-white">¿Tenés una idea en mente?</h3>
+<p class="text-slate-300 dark:text-white/90 text-sm font-light leading-relaxed max-w-[260px] mx-auto">
+                        Cuéntame sobre tu proyecto y creemos algo único juntos.
+                    </p>
+</div>
+<button class="w-full py-4 bg-white text-slate-900 dark:text-primary font-bold text-sm rounded-xl shadow-lg hover:bg-slate-50 active:scale-[0.98] transition-all uppercase tracking-widest">
+                    INICIAR SOLICITUD
+                </button>
+</div>
+</div>
+<footer class="mt-16 text-center pb-8 border-t border-slate-100 dark:border-neutral-800 pt-8">
+<div class="flex justify-center gap-6 mb-6">
+<a class="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" href="#"><span class="text-xs font-medium tracking-wide">INSTAGRAM</span></a>
+<a class="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" href="#"><span class="text-xs font-medium tracking-wide">TIKTOK</span></a>
+<a class="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors" href="#"><span class="text-xs font-medium tracking-wide">EMAIL</span></a>
+</div>
+<p class="text-xs text-slate-400 font-light">© 2024 Caro Frattini. Todos los derechos reservados.</p>
+</footer>
+</main>
+</div>
+
+</body></html>
